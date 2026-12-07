@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Porta-copos de azulejo: quatro peças em leque -->
+  <rect width="240" height="240" fill="#F1E6F2"/>
+  <defs>
+    <g id="tile">
+      <rect x="-40" y="-40" width="80" height="80" rx="6" fill="#FFFFFF" stroke="#3D1A4F" stroke-width="3.5"/>
+      <rect x="-32" y="-32" width="64" height="64" rx="3" fill="none" stroke="#2E5AA8" stroke-width="3"/>
+      <path d="M0 -24 C8 -12 8 -6 0 0 C-8 -6 -8 -12 0 -24 Z M0 24 C8 12 8 6 0 0 C-8 6 -8 12 0 24 Z M-24 0 C-12 -8 -6 -8 0 0 C-6 8 -12 8 -24 0 Z M24 0 C12 -8 6 -8 0 0 C6 8 12 8 24 0 Z" fill="#2E5AA8"/>
+      <circle r="5" fill="#FFE02C" stroke="#3D1A4F" stroke-width="2"/>
+      <path d="M-32 -32 L-22 -32 A10 10 0 0 1 -32 -22 Z M32 -32 L22 -32 A10 10 0 0 0 32 -22 Z M-32 32 L-22 32 A10 10 0 0 0 -32 22 Z M32 32 L22 32 A10 10 0 0 1 32 22 Z" fill="#2E5AA8"/>
+    </g>
+  </defs>
+  <ellipse cx="120" cy="196" rx="92" ry="12" fill="#3D1A4F" opacity="0.12"/>
+  <use href="#tile" transform="translate(78 140) rotate(-14)"/>
+  <use href="#tile" transform="translate(162 140) rotate(12)"/>
+  <use href="#tile" transform="translate(98 96) rotate(-4)"/>
+  <use href="#tile" transform="translate(146 100) rotate(6)"/>
+</svg>

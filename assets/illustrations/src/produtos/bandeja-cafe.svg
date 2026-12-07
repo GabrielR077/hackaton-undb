@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Bandeja de café maranhense: café, cuscuz e bolo -->
+  <rect width="240" height="240" fill="#F1E6F2"/>
+  <path d="M14 140 L226 140 L210 196 L30 196 Z" fill="#C9782E" stroke="#3D1A4F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M26 152 L214 152" stroke="#A85E22" stroke-width="3"/>
+  <g stroke="#3D1A4F" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M30 140 L30 102 Q30 92 40 92 L72 92 Q82 92 82 102 L82 140 Z" fill="#FFFFFF"/>
+    <path d="M82 104 Q98 104 96 118 Q94 130 82 128" fill="none"/>
+    <ellipse cx="56" cy="96" rx="22" ry="5" fill="#5E3A26"/>
+    <path d="M92 140 Q92 104 128 104 Q164 104 164 140 Z" fill="#F6D77A"/>
+    <path d="M168 140 L168 116 L216 116 L216 140 Z" fill="#E9C062"/>
+    <path d="M168 116 L180 104 L228 104 L216 116 Z" fill="#C9782E"/>
+  </g>
+  <g fill="#E9B94F"><circle cx="112" cy="124" r="3"/><circle cx="128" cy="116" r="3"/><circle cx="144" cy="126" r="3"/></g>
+  <path d="M100 140 Q128 132 156 140" fill="none" stroke="#B07A26" stroke-width="2.5"/>
+  <g fill="none" stroke="#80297D" stroke-width="3" stroke-linecap="round"><path d="M48 80 Q44 70 50 62"/><path d="M62 80 Q58 68 64 58"/></g>
+</svg>

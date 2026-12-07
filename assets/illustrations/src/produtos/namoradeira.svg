@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Namoradeira de cerâmica na janela -->
+  <rect width="240" height="240" fill="#F1E6F2"/>
+  <g stroke="#3D1A4F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="38" y="150" width="164" height="22" rx="4" fill="#B5694F"/>
+    <path d="M70 150 C70 118 90 104 120 104 C150 104 170 118 170 150 Z" fill="#80297D"/>
+    <path d="M108 92 L132 92 L134 110 C126 116 114 116 106 110 Z" fill="#8B5A3C"/>
+    <ellipse cx="120" cy="70" rx="30" ry="34" fill="#8B5A3C"/>
+    <path d="M88 66 C86 36 104 26 120 26 C138 26 156 36 152 66 C146 50 130 44 120 44 C108 44 94 50 88 66 Z" fill="#2A1A22"/>
+    <circle cx="120" cy="22" r="13" fill="#2A1A22"/>
+    <path d="M150 150 C150 132 142 118 130 112 L136 90 C150 94 160 104 158 120" fill="#8B5A3C"/>
+  </g>
+  <g stroke="#3D1A4F" stroke-width="2.5">
+    <circle cx="96" cy="40" r="8" fill="#FFE02C"/><circle cx="110" cy="30" r="7" fill="#E9573F"/><circle cx="132" cy="30" r="7" fill="#FFE02C"/><circle cx="146" cy="40" r="8" fill="#E9573F"/>
+  </g>
+  <g fill="none" stroke="#2A1A22" stroke-width="3" stroke-linecap="round">
+    <path d="M104 70 Q110 65 116 70"/><path d="M124 70 Q130 65 136 70"/>
+  </g>
+  <path d="M110 86 Q120 94 130 86" fill="none" stroke="#B0283F" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="102" cy="80" r="5" fill="#E9573F" opacity="0.5"/><circle cx="138" cy="80" r="5" fill="#E9573F" opacity="0.5"/>
+  <g fill="#FFE02C"><circle cx="92" cy="128" r="4"/><circle cx="112" cy="132" r="4"/><circle cx="132" cy="128" r="4"/></g>
+  <g stroke="#3D1A4F" stroke-width="3.5" fill="#E8B95A"><rect x="44" y="172" width="14" height="34" rx="3"/><rect x="182" y="172" width="14" height="34" rx="3"/></g>
+</svg>

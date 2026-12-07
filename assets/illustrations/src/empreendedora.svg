@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="440" viewBox="0 0 400 440">
+  <!-- Empreendedora maranhense. Fonte editável; o app usa o PNG gerado deste arquivo. -->
+  <g stroke="#3D1A4F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cabelo atrás da cabeça -->
+    <ellipse cx="200" cy="200" rx="78" ry="70" fill="#2A1A22"/>
+    <circle cx="136" cy="186" r="15" fill="#2A1A22"/>
+    <circle cx="264" cy="186" r="15" fill="#2A1A22"/>
+    <!-- ombros e colo -->
+    <path d="M54 440 C56 360 104 318 166 308 L234 308 C296 318 344 360 346 440 Z" fill="#8B5A3C"/>
+    <!-- pescoço -->
+    <path d="M170 248 L230 248 L234 312 C216 326 184 326 166 312 Z" fill="#7A4C31"/>
+    <!-- blusa ombro a ombro -->
+    <path d="M46 440 C48 384 70 348 100 338 C148 352 252 352 300 338 C330 348 352 384 354 440 Z" fill="#80297D"/>
+    <!-- orelhas -->
+    <ellipse cx="138" cy="208" rx="10" ry="15" fill="#8B5A3C"/>
+    <ellipse cx="262" cy="208" rx="10" ry="15" fill="#8B5A3C"/>
+    <!-- rosto -->
+    <ellipse cx="200" cy="202" rx="64" ry="72" fill="#8B5A3C"/>
+    <!-- turbante -->
+    <path d="M122 182 C110 146 118 96 150 72 C178 50 232 46 262 68 C292 92 290 146 278 182 C248 156 152 156 122 182 Z" fill="#FFE02C"/>
+    <path d="M176 70 C184 30 240 24 256 54 C266 76 252 96 232 100 C222 80 198 70 176 70 Z" fill="#F2C80F"/>
+  </g>
+  <!-- dobras e listras do tecido -->
+  <g fill="none" stroke="#80297D" stroke-width="7" stroke-linecap="round">
+    <path d="M128 142 C164 104 228 92 272 116"/>
+    <path d="M126 166 C168 132 236 128 276 150"/>
+    <path d="M196 58 C214 44 238 44 250 58" stroke-width="5"/>
+  </g>
+  <path d="M232 100 C226 118 214 128 196 134" fill="none" stroke="#D4AE0C" stroke-width="4" stroke-linecap="round"/>
+  <!-- franja da blusa -->
+  <path d="M100 338 C148 352 252 352 300 338" fill="none" stroke="#5E1F5B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M200 362 L200 440 M146 368 L140 440 M254 368 L260 440" fill="none" stroke="#6E2369" stroke-width="3" stroke-linecap="round"/>
+  <!-- bochechas -->
+  <circle cx="166" cy="228" r="10" fill="#B5694F" opacity="0.55"/>
+  <circle cx="234" cy="228" r="10" fill="#B5694F" opacity="0.55"/>
+  <!-- olhos sorrindo, sobrancelhas, nariz, boca -->
+  <g fill="none" stroke="#2A1A22" stroke-width="4" stroke-linecap="round">
+    <path d="M168 206 Q179 197 190 206"/>
+    <path d="M210 206 Q221 197 232 206"/>
+    <path d="M164 188 Q177 180 190 186" stroke-width="3.5"/>
+    <path d="M210 186 Q223 180 236 188" stroke-width="3.5"/>
+  </g>
+  <path d="M201 210 Q195 228 205 232" fill="none" stroke="#5E3A26" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M180 244 Q200 266 220 244 Q200 252 180 244 Z" fill="#4A1D2E" stroke="#4A1D2E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- brincos de argola -->
+  <g fill="none" stroke="#FFE02C" stroke-width="5">
+    <circle cx="138" cy="236" r="11"/>
+    <circle cx="262" cy="236" r="11"/>
+  </g>
+</svg>

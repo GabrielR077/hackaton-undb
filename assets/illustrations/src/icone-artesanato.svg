@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Cesto de fibra de buriti -->
+  <path d="M36 52 C36 14 84 14 84 52" fill="none" stroke="#3D1A4F" stroke-width="12" stroke-linecap="round"/>
+  <path d="M36 52 C36 14 84 14 84 52" fill="none" stroke="#D9A441" stroke-width="6" stroke-linecap="round"/>
+  <path d="M20 54 L100 54 L90 100 Q60 110 30 100 Z" fill="#D9A441" stroke="#3D1A4F" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 76 L96 76 L94 86 L26 86 Z" fill="#80297D"/>
+  <g stroke="#B07A26" stroke-width="2.5" stroke-linecap="round">
+    <path d="M23 66 L97 66"/><path d="M28 96 L92 96"/>
+    <path d="M38 58 L42 100"/><path d="M54 58 L56 104"/><path d="M66 58 L64 104"/><path d="M82 58 L78 100"/>
+  </g>
+  <path d="M20 54 L100 54 L90 100 Q60 110 30 100 Z" fill="none" stroke="#3D1A4F" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="15" y="46" width="90" height="13" rx="6.5" fill="#E8B95A" stroke="#3D1A4F" stroke-width="3"/>
+</svg>

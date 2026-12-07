@@ -1,4 +1,5 @@
 import type { SellerRegistration } from './sellerRegistration';
+import type { Collection, CorporateOrder, SellerProfile, SellerRequest } from './marketplace';
 import { getRandomBytesAsync } from 'expo-crypto';
 import { pbkdf2Async } from '@noble/hashes/pbkdf2.js';
 import { sha256 } from '@noble/hashes/sha2.js';
@@ -30,6 +31,10 @@ export type Community = {
  conversations: Record<string, Message[]>;
  partnerships: PartnershipRequest[];
  sellerRegistrations: SellerRegistration[];
+ profiles: Record<string, SellerProfile>;
+ orders: CorporateOrder[];
+ collections: Collection[];
+ sellerRequests: SellerRequest[];
 };
 
 export const demoPassword = 'firmina123';
@@ -49,6 +54,10 @@ export function conversationKey(firstEmail: string, secondEmail: string) {
 export const initialCommunity: Community = {
  accounts: [],
  sellerRegistrations: [],
+ profiles: {},
+ orders: [],
+ collections: [],
+ sellerRequests: [],
  deletedDemoEmails: [],
  conversations: {
   [conversationKey('compradora@firmina.app', 'empreendedora@firmina.app')]: [
@@ -87,6 +96,10 @@ export function deleteLocalAccount(community: Community, email: string): Communi
   conversations: Object.fromEntries(Object.entries(community.conversations).filter(([key]) =>
    !(JSON.parse(key) as string[]).includes(email))),
   partnerships: community.partnerships.filter(request => request.email !== email),
+  profiles: Object.fromEntries(Object.entries(community.profiles).filter(([owner]) => owner !== email)),
+  orders: community.orders.filter(order => order.email !== email)
+   .map(order => ({ ...order, sellerEmails: order.sellerEmails.filter(seller => seller !== email) })),
+  sellerRequests: community.sellerRequests.filter(request => request.email !== email),
  };
 }
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- Azulejo de São Luís nas cores da marca; é repetido como fundo sobre o ameixa #3D1A4F -->
+  <rect x="0.5" y="0.5" width="79" height="79" fill="none" stroke="#4E2462" stroke-width="1"/>
+  <g fill="#552869">
+    <ellipse cx="40" cy="40" rx="6.5" ry="17"/>
+    <ellipse cx="40" cy="40" rx="17" ry="6.5"/>
+  </g>
+  <circle cx="40" cy="40" r="4" fill="#6B3A2F"/>
+  <circle cx="40" cy="40" r="2.5" fill="#B89A1E"/>
+  <g fill="none" stroke="#552869" stroke-width="3">
+    <circle cx="0" cy="0" r="12"/><circle cx="80" cy="0" r="12"/><circle cx="0" cy="80" r="12"/><circle cx="80" cy="80" r="12"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Bolo de macaxeira na travessa -->
+  <ellipse cx="60" cy="94" rx="52" ry="13" fill="#F1E6F2" stroke="#3D1A4F" stroke-width="3"/>
+  <g stroke="#3D1A4F" stroke-width="3" stroke-linejoin="round">
+    <path d="M18 60 L96 60 L96 90 L18 90 Z" fill="#F6D77A"/>
+    <path d="M18 60 L34 44 L112 44 L96 60 Z" fill="#C9782E"/>
+    <path d="M96 60 L112 44 L112 74 L96 90 Z" fill="#E9C062"/>
+  </g>
+  <path d="M58 60 L58 90 M58 60 L74 44" fill="none" stroke="#3D1A4F" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#A85E22">
+    <circle cx="44" cy="52" r="2.5"/><circle cx="62" cy="49" r="2"/><circle cx="84" cy="52" r="2.5"/><circle cx="96" cy="48" r="2"/>
+  </g>
+  <g fill="#E9B94F">
+    <circle cx="30" cy="72" r="2"/><circle cx="44" cy="80" r="2"/><circle cx="72" cy="74" r="2"/><circle cx="86" cy="82" r="2"/>
+  </g>
+</svg>

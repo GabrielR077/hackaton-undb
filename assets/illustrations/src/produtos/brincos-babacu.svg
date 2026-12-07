@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Brincos de biojoia com casca de babaçu e sementes -->
+  <rect width="240" height="240" fill="#F1E6F2"/>
+  <defs>
+    <g id="earring">
+      <path d="M0 -70 C-12 -70 -14 -54 0 -50" fill="none" stroke="#B89A1E" stroke-width="4" stroke-linecap="round"/>
+      <circle cy="-46" r="6" fill="#FFE02C" stroke="#3D1A4F" stroke-width="2.5"/>
+      <circle cy="-30" r="8" fill="#B0283F" stroke="#3D1A4F" stroke-width="2.5"/>
+      <ellipse cy="16" rx="30" ry="38" fill="#8B5A3C" stroke="#3D1A4F" stroke-width="3.5"/>
+      <ellipse cy="16" rx="18" ry="25" fill="#C9935F" stroke="#3D1A4F" stroke-width="2.5"/>
+      <g stroke="#6B3A2F" stroke-width="2" stroke-linecap="round"><path d="M-22 -4 L-14 2"/><path d="M22 -4 L14 2"/><path d="M-24 22 L-17 24"/><path d="M24 22 L17 24"/><path d="M-14 44 L-8 38"/><path d="M14 44 L8 38"/></g>
+      <ellipse cy="16" rx="7" ry="9" fill="#2A1A22"/>
+    </g>
+  </defs>
+  <use href="#earring" transform="translate(80 118) rotate(-8)"/>
+  <use href="#earring" transform="translate(160 122) rotate(8)"/>
+  <g stroke="#3D1A4F" stroke-width="2"><circle cx="58" cy="206" r="6" fill="#B0283F"/><circle cx="74" cy="212" r="5" fill="#2A1A22"/><circle cx="186" cy="208" r="6" fill="#FFE02C"/><circle cx="170" cy="214" r="5" fill="#B0283F"/></g>
+</svg>

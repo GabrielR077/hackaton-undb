@@ -49,13 +49,14 @@ export function RegistrationForm({ busy, onRegister, onCancel }: {
 
 type Contact = Pick<User, 'name' | 'email' | 'role' | 'company'>;
 
-export function ConversationList({ contacts, onOpen }: {
+export function ConversationList({ contacts, onOpen, emptyText }: {
  contacts: { user: Contact; lastMessage?: string }[];
  onOpen: (email: string) => void;
+ emptyText: string;
 }) {
  return (
   <View style={styles.chatList}>
-   {contacts.length === 0 && <Text style={styles.muted}>Nenhum contato disponível.</Text>}
+   {contacts.length === 0 && <Text style={styles.muted}>{emptyText}</Text>}
    {contacts.map(({ user, lastMessage }) => (
     <Pressable key={user.email} accessibilityRole="button" accessibilityLabel={'Conversar com ' + user.name}
      onPress={() => onOpen(user.email)} style={styles.contact}>
@@ -90,18 +91,19 @@ export function DirectConversation({ contactName, ownEmail, messages, onMessage,
  onDraftChange: (draft: string) => void;
 }) {
  const text = draft.trim();
+ const firstName = contactName.split(' ')[0];
 
  return (
   <View style={styles.chatList}>
    <View style={styles.thread}>
-    {messages.length === 0 && <Text style={styles.muted}>Comece a conversa com {contactName}.</Text>}
+    {messages.length === 0 && <Text style={styles.muted}>Mande a primeira mensagem para {firstName}.</Text>}
     {messages.map((message, index) => (
      <View key={index} style={[styles.bubble, message.sender === ownEmail && styles.ownBubble]}>
       <Text style={styles.message}>{message.text}</Text>
      </View>
     ))}
    </View>
-   <Text style={styles.muted}>Revise a mensagem antes de enviar. Neste protótipo, o chat salva mensagens apenas neste dispositivo; não confirma uma compra.</Text>
+   <Text style={styles.muted}>O chat não confirma a compra: combine preço, pagamento e entrega com {firstName}. As mensagens ficam salvas só neste aparelho.</Text>
    <View style={styles.composer}>
     <TextInput accessibilityLabel="Escreva uma mensagem" placeholder="Escreva uma mensagem" value={draft}
      onChangeText={onDraftChange} maxLength={1000} multiline style={[styles.input, styles.messageInput]} />

@@ -71,6 +71,7 @@ export function balancedHighlights(products: Product[]) {
 
 export const occasionHeadings = {
  personal: { Artesanato: 'Escolha a peça que vai com você.', Gastronomia: 'O que vai acompanhar o café de hoje?' },
+ company: { Artesanato: 'Presentes e peças para a sua empresa.', Gastronomia: 'Um café diferente para a equipe.' },
  event: { Artesanato: 'O que seus convidados vão levar para casa?', Gastronomia: 'Quantas pessoas vêm para a reunião?' },
 };
 export const eventOfferCopy: Record<EventOffer, string> = {
@@ -154,15 +155,153 @@ export function pickupProducts(event: FairEvent, products: Product[], accounts: 
   link.productId === product.id && link.sellerEmail === productSeller(product, accounts)?.email &&
   event.participantEmails?.includes(link.sellerEmail)));
 }
+const unitPlurals: Record<NonNullable<Product['saleUnit']>, string> = {
+ fatia: 'fatias', unidade: 'unidades', 'bolo inteiro': 'bolos inteiros', peça: 'peças', conjunto: 'conjuntos',
+ bandeja: 'bandejas', kit: 'kits', travessa: 'travessas', pessoa: 'pessoas', lote: 'lotes',
+};
+export function unitCount(quantity: number, unit: NonNullable<Product['saleUnit']>) {
+ return quantity + ' ' + (quantity === 1 ? unit : unitPlurals[unit]);
+}
+export function sellerFirstName(seller?: User) {
+ return seller?.name.split(' ')[0] || 'a empreendedora';
+}
 export function inquiryDraft(product: Product, seller: User, context: PurchaseContext) {
- const price = product.priceOnRequest ? ' (valor sob orçamento)' : ' por R$ ' + product.price + (product.saleUnit ? ' por ' + product.saleUnit : ' (unidade de venda a confirmar)');
- let draft = 'Oi, ' + seller.name.split(' ')[0] + '! Tenho interesse em ' + product.name + price + '.';
+ const name = '"' + product.name + '"';
+ let draft = 'Oi, ' + sellerFirstName(seller) + '! Vi ' + name + (product.priceOnRequest
+  ? ' no Firmina e quero saber o preço.'
+  : ' (R$ ' + product.price + (product.saleUnit ? ' por ' + product.saleUnit : '') + ') no Firmina e quero encomendar.');
  if (context.intent === 'event') {
-  if (context.date) draft += ' Para ' + displayDate(context.date) + '.';
-  if (context.participants) draft += ' Serão ' + context.participants + (context.participants === 1 ? ' participante.' : ' participantes.');
+  if (context.date || context.participants) {
+   draft += ' É para um evento' + (context.date ? ' no dia ' + displayDate(context.date) : '') +
+    (context.participants ? ', com ' + context.participants + (context.participants === 1 ? ' pessoa' : ' pessoas') : '') + '.';
+  }
   const estimate = eventEstimate(product, context.participants);
-  if (estimate) draft += ' Quantidade estimada: ' + estimate.quantity + ' × ' + product.saleUnit + '; total ' + money(estimate.total) + ', sujeito à confirmação.';
+  if (estimate && product.saleUnit) draft += ' Pelas minhas contas, seriam ' + unitCount(estimate.quantity, product.saleUnit) + ', cerca de ' + money(estimate.total) + '.';
  }
- if (context.fair) draft += ' Quero combinar a retirada na ' + context.fair.title + ', em ' + displayDate(context.fair.startsAt) + ', ' + context.fair.place + '.';
- return draft + ' Pode confirmar a disponibilidade e as condições?';
+ if (context.fair) {
+  draft += ' Quero retirar na ' + context.fair.title + ', em ' + displayDate(context.fair.startsAt) + ', na ' + context.fair.place + '.';
+  return draft + ' Você confirma a retirada? Como combinamos o pagamento?';
+ }
+ return draft + ' Você consegue fazer? Como combinamos pagamento e entrega?';
+}
+
+// ---- Product form (seller) ----
+export type ProductFormValues = {
+ category?: Category; name: string; price: string; priceOnRequest: boolean; saleUnit?: NonNullable<Product['saleUnit']>;
+ forEvents: boolean; eventOffer?: EventOffer; serves: string; unitsPerSale: string;
+ minimumOrder: string; capacity: string; leadDays: string;
+};
+export const saleUnitsByCategory: Record<Category, NonNullable<Product['saleUnit']>[]> = {
+ Gastronomia: ['unidade', 'fatia', 'bolo inteiro', 'bandeja', 'kit', 'travessa', 'pessoa'],
+ Artesanato: ['peça', 'unidade', 'conjunto', 'kit', 'lote'],
+};
+export const eventOfferLabels: Record<EventOffer, string> = {
+ cakes: 'Bolo', trays: 'Bandeja de salgados ou doces', kits: 'Kit lanche', lunches: 'Almoço', souvenirs: 'Lembrança',
+};
+export const eventOffersByCategory: Record<Category, EventOffer[]> = {
+ Gastronomia: ['cakes', 'trays', 'kits', 'lunches'],
+ Artesanato: ['souvenirs'],
+};
+const leadPattern = /^Encomende com (\d+) dias? de antecedência\.$/;
+function optionalCount(value: string) {
+ const text = value.trim();
+ if (!text) return { ok: true as const, value: undefined };
+ const count = participantCount(text);
+ return count ? { ok: true as const, value: count } : { ok: false as const };
+}
+export function emptyProductForm(): ProductFormValues {
+ return { name: '', price: '', priceOnRequest: false, forEvents: false, serves: '', unitsPerSale: '', minimumOrder: '', capacity: '', leadDays: '' };
+}
+export function formValuesFromProduct(product: Product): ProductFormValues {
+ const text = (value?: number) => value === undefined ? '' : String(value);
+ return {
+  category: productCategory(product), name: product.name, price: product.priceOnRequest ? '' : product.price,
+  priceOnRequest: Boolean(product.priceOnRequest), saleUnit: product.saleUnit, forEvents: Boolean(product.eventOffer),
+  eventOffer: product.eventOffer, serves: text(product.serves), unitsPerSale: text(product.unitsPerSale),
+  minimumOrder: text(product.minimumOrder), capacity: text(product.capacity),
+  leadDays: leadPattern.exec(product.orderDeadline ?? '')?.[1] ?? '',
+ };
+}
+type ProductFields = Pick<Product, 'name' | 'price' | 'category' | 'priceOnRequest' | 'saleUnit' | 'eventOffer' |
+ 'serves' | 'unitsPerSale' | 'minimumOrder' | 'capacity' | 'orderDeadline'>;
+// Returns only seller-entered facts; the caller keeps id, owner, photo and reviews.
+export function productFromForm(values: ProductFormValues): { fields: ProductFields } | { error: string } {
+ const name = values.name.trim();
+ if (!values.category) return { error: 'Escolha a categoria do produto.' };
+ if (!name) return { error: 'Informe o nome do produto.' };
+ const price = values.price.trim();
+ if (!values.priceOnRequest && priceValue(price) === undefined) return { error: 'Informe o preço, por exemplo 35,00, ou marque "Preço a combinar".' };
+ if (values.saleUnit && !saleUnitsByCategory[values.category].includes(values.saleUnit)) return { error: 'Escolha uma unidade de venda desta categoria.' };
+ const fields: ProductFields = {
+  name, category: values.category, price: values.priceOnRequest ? '' : price,
+  priceOnRequest: values.priceOnRequest || undefined, saleUnit: values.saleUnit,
+ };
+ if (!values.forEvents) return { fields };
+
+ if (!values.eventOffer || !eventOffersByCategory[values.category].includes(values.eventOffer)) return { error: 'Escolha o tipo de oferta para eventos.' };
+ if (!values.saleUnit) return { error: 'Escolha como você vende: por unidade, bolo inteiro, kit…' };
+ const serves = optionalCount(values.serves), units = optionalCount(values.unitsPerSale);
+ const minimum = optionalCount(values.minimumOrder), capacity = optionalCount(values.capacity), lead = optionalCount(values.leadDays);
+ if (!serves.ok || !units.ok || !minimum.ok || !capacity.ok || !lead.ok) return { error: 'Use apenas números inteiros maiores que zero nos campos de evento.' };
+ if (values.category === 'Artesanato') {
+  if (values.saleUnit !== 'lote') return { error: 'Para eventos, lembranças são vendidas por lote. Escolha a unidade "lote".' };
+  if (!units.value) return { error: 'Informe quantas peças vêm em cada lote.' };
+ } else if (values.saleUnit !== 'pessoa' && values.saleUnit !== 'kit' && !serves.value) {
+  return { error: 'Informe quantas pessoas cada ' + values.saleUnit + ' serve.' };
+ }
+ if (minimum.value && capacity.value && capacity.value < minimum.value) return { error: 'A quantidade que você consegue fazer não pode ser menor que o pedido mínimo.' };
+ return { fields: {
+  ...fields, eventOffer: values.eventOffer,
+  serves: values.category === 'Gastronomia' ? serves.value : undefined,
+  unitsPerSale: values.category === 'Artesanato' ? units.value : undefined,
+  minimumOrder: minimum.value, capacity: capacity.value,
+  orderDeadline: lead.value ? 'Encomende com ' + lead.value + (lead.value === 1 ? ' dia' : ' dias') + ' de antecedência.' : undefined,
+ } };
+}
+
+// ---- Company orders (mediated by SEMMU) ----
+export type OrderFormValues = { occasion?: string; people: string; date: string; budget: string; categories: Category[]; notes: string };
+export function orderFromForm(values: OrderFormValues, now = new Date()) {
+ if (!values.occasion) return { error: 'Escolha a ocasião.' } as const;
+ const people = participantCount(values.people);
+ if (!people) return { error: 'Informe quantas pessoas, com um número inteiro maior que zero.' } as const;
+ const date = eventDate(values.date, now);
+ if (!date) return { error: 'Informe uma data válida, de hoje em diante, no formato DD/MM/AAAA.' } as const;
+ const budget = values.budget.trim() ? priceValue(values.budget) : undefined;
+ if (values.budget.trim() && budget === undefined) return { error: 'Informe o orçamento por pessoa como 25,00, ou deixe em branco.' } as const;
+ if (!values.categories.length) return { error: 'Escolha artesanato, gastronomia ou os dois.' } as const;
+ return { order: { occasion: values.occasion, people, date, budgetPerPerson: budget, categories: values.categories, notes: values.notes.trim() } } as const;
+}
+type OrderLike = { occasion: string; people: number; date: string; budgetPerPerson?: number; categories: Category[]; notes: string; companyName: string };
+// Sellers with at least one event-ready product in the requested categories, with the estimate for that product.
+export function sellersForOrder(order: OrderLike, products: Product[], accounts: readonly User[]) {
+ const result = new Map<string, { seller: User; offers: { product: Product; estimate?: { quantity: number; total: number } }[] }>();
+ for (const product of products) {
+  const category = productCategory(product);
+  const seller = productSeller(product, accounts);
+  if (!seller || !category || !order.categories.includes(category) || !suitableForEvent(product)) continue;
+  const entry = result.get(seller.email) ?? { seller, offers: [] };
+  entry.offers.push({ product, estimate: eventEstimate(product, order.people) });
+  result.set(seller.email, entry);
+ }
+ return [...result.values()];
+}
+export function orderMessage(order: OrderLike) {
+ return 'Olá! Aqui é a equipe da SEMMU. A empresa ' + order.companyName + ' fez um pedido pelo Firmina: ' + order.occasion +
+  ', para ' + order.people + (order.people === 1 ? ' pessoa' : ' pessoas') + ', no dia ' + displayDate(order.date) + '.' +
+  (order.budgetPerPerson !== undefined ? ' Orçamento de cerca de ' + money(order.budgetPerPerson) + ' por pessoa.' : '') +
+  ' Categorias: ' + order.categories.join(' e ') + '.' + (order.notes ? ' Observações: ' + order.notes : '') +
+  ' Você consegue participar? Responda aqui com a quantidade que consegue fazer e o prazo.';
+}
+
+// ---- Input masks ----
+// Keeps up to 8 digits and inserts the slashes: "08032027" -> "08/03/2027".
+export function maskDate(text: string) {
+ const digits = text.replace(/\D/g, '').slice(0, 8);
+ return [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('/');
+}
+// Keeps up to 4 digits: "0930" -> "09:30".
+export function maskTime(text: string) {
+ const digits = text.replace(/\D/g, '').slice(0, 4);
+ return digits.length > 2 ? digits.slice(0, 2) + ':' + digits.slice(2) : digits;
 }

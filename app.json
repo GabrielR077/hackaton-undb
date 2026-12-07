@@ -15,7 +15,8 @@
           "photosPermission": "Permitir selecionar fotos dos seus produtos."
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-font"
     ],
     "android": {
       "package": "br.org.firmina.app"

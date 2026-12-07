@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Juçara com farinha de mandioca na cuia -->
+  <rect width="240" height="240" fill="#F1E6F2"/>
+  <ellipse cx="120" cy="204" rx="90" ry="11" fill="#3D1A4F" opacity="0.12"/>
+  <path d="M34 108 Q120 128 206 108 Q200 196 120 198 Q40 196 34 108 Z" fill="#8B5A3C" stroke="#3D1A4F" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M52 140 Q120 154 188 140" fill="none" stroke="#6B3A2F" stroke-width="3"/>
+  <path d="M60 168 Q120 180 180 168" fill="none" stroke="#6B3A2F" stroke-width="3"/>
+  <ellipse cx="120" cy="108" rx="86" ry="22" fill="#4A1D4F" stroke="#3D1A4F" stroke-width="4"/>
+  <ellipse cx="112" cy="104" rx="48" ry="10" fill="#6B2A70"/>
+  <g fill="#FFF3C4" stroke="#D9B85C" stroke-width="1">
+    <circle cx="96" cy="100" r="4"/><circle cx="106" cy="106" r="3.5"/><circle cx="118" cy="98" r="4"/><circle cx="128" cy="106" r="3.5"/><circle cx="140" cy="100" r="4"/><circle cx="112" cy="112" r="3"/><circle cx="134" cy="112" r="3"/><circle cx="150" cy="108" r="3"/><circle cx="88" cy="108" r="3"/><circle cx="124" cy="92" r="3"/>
+  </g>
+  <path d="M150 104 L200 44" stroke="#3D1A4F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M150 104 L200 44" stroke="#E8B95A" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#3D1A4F" stroke-width="2.5"><circle cx="196" cy="168" r="9" fill="#4A1D4F"/><circle cx="212" cy="178" r="8" fill="#4A1D4F"/><circle cx="204" cy="190" r="8" fill="#4A1D4F"/></g>
+  <path d="M200 160 Q206 146 218 144" fill="none" stroke="#31765A" stroke-width="3" stroke-linecap="round"/>
+</svg>

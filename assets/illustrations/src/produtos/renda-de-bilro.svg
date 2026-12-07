@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Toalhinha de renda de bilro com bilros -->
+  <rect width="240" height="240" fill="#F1E6F2"/>
+  <g transform="translate(112 118)">
+    <path d="M0 -86 Q14 -96 24 -82 Q40 -88 44 -72 Q60 -70 58 -54 Q74 -46 66 -32 Q82 -20 70 -8 Q84 6 68 16 Q78 32 62 38 Q66 56 48 56 Q46 74 30 70 Q22 86 8 76 Q-6 90 -16 76 Q-32 84 -36 68 Q-54 70 -54 54 Q-70 50 -64 34 Q-80 24 -68 12 Q-82 -2 -68 -12 Q-78 -28 -62 -34 Q-66 -52 -48 -54 Q-48 -72 -32 -70 Q-26 -88 -10 -80 Q-6 -94 0 -86 Z" fill="#FFFFFF" stroke="#3D1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle r="54" fill="none" stroke="#80297D" stroke-width="2.5" stroke-dasharray="4 6"/>
+    <circle r="36" fill="none" stroke="#3D1A4F" stroke-width="2.5"/>
+    <g fill="none" stroke="#80297D" stroke-width="2.5">
+      <path d="M0 -36 L0 36 M-36 0 L36 0 M-25 -25 L25 25 M-25 25 L25 -25"/>
+    </g>
+    <circle r="12" fill="#FFE02C" stroke="#3D1A4F" stroke-width="2.5"/>
+    <g fill="none" stroke="#3D1A4F" stroke-width="2">
+      <circle cx="0" cy="-46" r="5"/><circle cx="46" cy="0" r="5"/><circle cx="0" cy="46" r="5"/><circle cx="-46" cy="0" r="5"/>
+      <circle cx="33" cy="-33" r="5"/><circle cx="33" cy="33" r="5"/><circle cx="-33" cy="33" r="5"/><circle cx="-33" cy="-33" r="5"/>
+    </g>
+  </g>
+  <g stroke="#3D1A4F" stroke-width="3" stroke-linecap="round">
+    <path d="M196 120 L210 214" stroke="#C9782E" stroke-width="7"/><circle cx="194" cy="114" r="7" fill="#C9782E"/>
+    <path d="M214 112 L222 206" stroke="#B5694F" stroke-width="7"/><circle cx="213" cy="106" r="7" fill="#B5694F"/>
+    <path d="M194 114 Q160 96 150 70 M213 106 Q170 80 162 58" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -10,10 +10,13 @@
     "build:web": "expo export --platform web"
   },
   "dependencies": {
+    "@expo-google-fonts/outfit": "^0.4.3",
+    "@expo/vector-icons": "^15.0.2",
     "@noble/hashes": "^2.4.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "^58.0.26",
     "expo-crypto": "~58.0.8",
+    "expo-font": "~58.0.12",
     "expo-image-picker": "~58.0.10",
     "expo-router": "~58.0.31",
     "expo-status-bar": "~58.0.5",

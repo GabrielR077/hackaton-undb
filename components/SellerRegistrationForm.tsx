@@ -4,6 +4,7 @@ import {
  ageFromBirthDate, demoEligibilityCodes, formatIncome, incomeToCents, maritalStatuses,
  type MaritalStatus, type SellerRegistration,
 } from '../lib/sellerRegistration';
+import { maskDate } from '../lib/catalog';
 
 type FormProps = {
  initial: SellerRegistration | null;
@@ -101,7 +102,7 @@ export function SellerRegistrationForm({ initial, busy, onSave }: FormProps) {
     <Text style={styles.caption}>{demoEligibilityCodes.join(' · ')}</Text>
    </>}
    <Field label="Nome completo" value={name} onChangeText={setName} autoCapitalize="words" maxLength={120} />
-   <Field label="Nascimento" value={birthDate} onChangeText={setBirthDate} placeholder="DD/MM/AAAA" maxLength={10} />
+   <Field label="Nascimento" value={birthDate} onChangeText={text => setBirthDate(maskDate(text))} placeholder="DD/MM/AAAA" keyboardType="number-pad" maxLength={10} />
    <Field label="Idade" value={age === undefined ? '' : String(age)} placeholder="Calculada pelo nascimento" editable={false} />
    <Field label="Endereço" value={address} onChangeText={setAddress} autoCapitalize="sentences" multiline maxLength={240} />
    <Field label="Renda mensal da empreendedora (R$)" value={income} onChangeText={setIncome}
